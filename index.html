@@ -215,7 +215,11 @@
       <b id="sub-roas">—</b>
       , ticket médio de
       <b id="sub-ticket">—</b>
-      ). Este painel traz só a parte que vem de anúncio — o faturamento total da loja ainda não está conectado aqui.
+      ). Somando as vendas fora de anúncio, o faturamento total do período é
+      <b id="sub-faturamento">—</b>
+      — o anúncio respondeu por
+      <b id="sub-pct-anuncio">—</b>
+      desse total.
     </p>
   </header>
 
@@ -274,10 +278,11 @@
         <div class="dash-card-label">Crescimento da receita (nov → dez)</div>
         <div class="dash-growth-badge" id="kpi-growth">—</div>
       </div>
-      <div class="dash-card dash-card-pending">
+      <div class="dash-card">
+        <div class="dash-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h10"/></svg></div>
         <div class="dash-card-label">Faturamento total da loja</div>
-        <div class="dash-card-value">A confirmar</div>
-        <div class="dash-card-sub">Inclui vendas fora de anúncio — aguardando os números para conectar aqui.</div>
+        <div class="dash-card-value" id="kpi-faturamento">—</div>
+        <div class="dash-card-sub" id="kpi-pct-anuncio">—</div>
       </div>
     </div>
   </section>
@@ -325,6 +330,19 @@
     </div>
   </section>
 
+  <section class="dash-table-card" id="tabela-fora-anuncio">
+    <div class="dash-section-head">
+      <h2>Vendas fora de anúncio</h2>
+      <p class="dash-section-desc">Leads fechados sem vir de Meta Ads — passados manualmente por Pedro, dezembro.</p>
+    </div>
+    <div class="dash-table-wrap">
+      <table>
+        <thead><tr><th>Cliente</th><th>Mês</th><th>Valor</th></tr></thead>
+        <tbody id="tbody-fora-anuncio"></tbody>
+      </table>
+    </div>
+  </section>
+
   <section class="dash-table-card" id="tabela-campanhas">
     <div class="dash-section-head">
       <h2>Campanhas Meta Ads</h2>
@@ -340,7 +358,7 @@
 
   <details class="dash-notes">
     <summary>Como os números são calculados</summary>
-    <p>"Resultados" é a métrica de conversas por mensagem do Meta Ads (conta BM01MN), lida manualmente no Gerenciador de Anúncios em 11/12/2026 — os dados de dezembro vão até o dia 10. "Leads fechados", "Receita" e "Produtos que mais saíram" vêm da planilha de cruzamento com a Kommo (campo "Meta Ads fonte" = anúncio), que lista cada venda, o móvel, a quantidade e a data de fechamento. ROAS = Receita ÷ Investimento. Ticket médio = Receita ÷ leads fechados. Custo por lead fechado = Investimento ÷ leads fechados no período. Crescimento da receita compara o total de novembro com o de dezembro. O card "Faturamento total da loja" ainda não tem fonte conectada — ele só soma o que vem de anúncio. Os dados abaixo estão embutidos nesta página (não são atualizados sozinhos) — para atualizar, edite os CSVs em <code>data/</code> no repositório e peça para a Claude gerar uma nova versão.</p>
+    <p>"Resultados" é a métrica de conversas por mensagem do Meta Ads (conta BM01MN), lida manualmente no Gerenciador de Anúncios em 11/12/2026 — os dados de dezembro vão até o dia 10. "Leads fechados", "Receita" e "Produtos que mais saíram" vêm da planilha de cruzamento com a Kommo (campo "Meta Ads fonte" = anúncio), que lista cada venda, o móvel, a quantidade e a data de fechamento. ROAS = Receita ÷ Investimento. Ticket médio = Receita ÷ leads fechados. Custo por lead fechado = Investimento ÷ leads fechados no período. Crescimento da receita compara o total de novembro com o de dezembro (considera só a receita de anúncio). "Faturamento total da loja" soma a receita de anúncio com as vendas fora de anúncio informadas manualmente por Pedro (dezembro) — esse card sempre mostra o total do período inteiro, mesmo com um mês filtrado acima. Os dados abaixo estão embutidos nesta página (não são atualizados sozinhos) — para atualizar, edite os CSVs em <code>data/</code> no repositório e peça para a Claude gerar uma nova versão.</p>
   </details>
 
   <div class="dash-footer">
@@ -375,6 +393,12 @@
     { movel: 'Multiuso Multiflex Cromato', quantidade: 2, valor: 600 },
     { movel: 'Mesa de cabeceira', quantidade: 1, valor: 229 }
   ];
+  var vendasForaAnuncio = [
+    { cliente: 'Rita de Cassia Santos Godinho', valor: 300, mes: 'Dezembro' },
+    { cliente: 'André Silva Duarte', valor: 250, mes: 'Dezembro' },
+    { cliente: 'Alaf Marcos (Lopes)', valor: 600, mes: 'Dezembro' },
+    { cliente: 'Fernanda Pereira Gama (Gilcimara Gama)', valor: 600, mes: 'Dezembro' }
+  ];
 
   function fmtBRL(v) { if (v == null || isNaN(v)) return '—'; return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); }
   function fmtInt(v) { if (v == null || isNaN(v)) return '—'; return Math.round(v).toLocaleString('pt-BR'); }
@@ -393,7 +417,11 @@
     var roas = investimento > 0 ? receita / investimento : null;
     var custoPorLead = leads > 0 ? investimento / leads : null;
     var ticketMedio = leads > 0 ? receita / leads : null;
-    return { mes: mes, investimento: investimento, receita: receita, resultados: resultados, leads: leads, roas: roas, custoPorLead: custoPorLead, ticketMedio: ticketMedio };
+    var foraM = vendasForaAnuncio.filter(function (r) { return r.mes === mes; });
+    var receitaFora = foraM.reduce(function (s, r) { return s + r.valor; }, 0);
+    var faturamentoTotal = receita + receitaFora;
+    var pctAnuncio = faturamentoTotal > 0 ? (receita / faturamentoTotal) * 100 : null;
+    return { mes: mes, investimento: investimento, receita: receita, resultados: resultados, leads: leads, roas: roas, custoPorLead: custoPorLead, ticketMedio: ticketMedio, receitaFora: receitaFora, faturamentoTotal: faturamentoTotal, pctAnuncio: pctAnuncio };
   }
 
   var monthly = ['Novembro', 'Dezembro'].map(buildMonthRow);
@@ -401,12 +429,15 @@
   function totalsOf(rows) {
     var investimento = rows.reduce(function (s, r) { return s + r.investimento; }, 0);
     var receita = rows.reduce(function (s, r) { return s + r.receita; }, 0);
+    var receitaFora = rows.reduce(function (s, r) { return s + r.receitaFora; }, 0);
     var resultados = rows.reduce(function (s, r) { return s + r.resultados; }, 0);
     var leads = rows.reduce(function (s, r) { return s + r.leads; }, 0);
     var roas = investimento > 0 ? receita / investimento : null;
     var custoPorLead = leads > 0 ? investimento / leads : null;
     var ticketMedio = leads > 0 ? receita / leads : null;
-    return { investimento: investimento, receita: receita, resultados: resultados, leads: leads, roas: roas, custoPorLead: custoPorLead, ticketMedio: ticketMedio };
+    var faturamentoTotal = receita + receitaFora;
+    var pctAnuncio = faturamentoTotal > 0 ? (receita / faturamentoTotal) * 100 : null;
+    return { investimento: investimento, receita: receita, receitaFora: receitaFora, resultados: resultados, leads: leads, roas: roas, custoPorLead: custoPorLead, ticketMedio: ticketMedio, faturamentoTotal: faturamentoTotal, pctAnuncio: pctAnuncio };
   }
 
   var totals = totalsOf(monthly);
@@ -439,6 +470,20 @@
     setText('sub-receita', fmtBRL(totals.receita));
     setText('sub-roas', fmtRoas(totals.roas));
     setText('sub-ticket', fmtBRL(totals.ticketMedio));
+    setText('sub-faturamento', fmtBRL(totals.faturamentoTotal));
+    setText('sub-pct-anuncio', totals.pctAnuncio != null ? totals.pctAnuncio.toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + '%' : '—');
+    setText('kpi-faturamento', fmtBRL(totals.faturamentoTotal));
+    setText('kpi-pct-anuncio', totals.pctAnuncio != null ? ('Anúncio = ' + totals.pctAnuncio.toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + '% do total · resto fora de anúncio') : '—');
+  }
+
+  function renderForaAnuncioTable() {
+    var tbody = document.getElementById('tbody-fora-anuncio');
+    tbody.innerHTML = '';
+    vendasForaAnuncio.forEach(function (r) {
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td>' + r.cliente + '</td><td>' + r.mes + '</td><td>' + fmtBRL(r.valor) + '</td>';
+      tbody.appendChild(tr);
+    });
   }
 
   function renderProdutosTable() {
@@ -583,6 +628,7 @@
 
   renderSubtitle();
   renderProdutosTable();
+  renderForaAnuncioTable();
   renderAll();
   drawChart1();
   drawChart2();
