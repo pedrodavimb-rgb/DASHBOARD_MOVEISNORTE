@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="dash-one-writer">
-<meta name="dash-form" content="dashboard">
 <title>Dashboard Meta Ads x Vendas — Móveis Norte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="./assets/vendor/d3.min.js"></script>
 <style>
-  #dash-root { --dash-gutter: 0; }
-  .dash-wrap {
+  :root {
     --mn-bg: #242729;
     --mn-panel: #2d3032;
     --mn-panel-raised: #34383a;
@@ -23,101 +24,90 @@
     --mn-maroon-dark: #511e09;
     --mn-green: #3ecf8e;
     --mn-red: #ff6b6b;
-    --mn-font: 'Montserrat', var(--font-anthropic-sans), sans-serif;
+    --mn-font: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
+    --pad-sm: 8px;
+    --pad-lg: 20px;
+    --gap-xs: 4px;
+    --gap-sm: 8px;
+    --gap-md: 16px;
+    --gap-lg: 24px;
+    --radius: 12px;
+    --fs-caption: 12px;
+    --fs-body: 14px;
+    --fs-heading: 22px;
+    --fs-title: 28px;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--mn-bg);
+  }
+  body { padding: var(--gap-lg) 0; }
+
+  .dash-wrap {
     font-family: var(--mn-font);
     color: var(--mn-text);
     background: radial-gradient(1200px 500px at 0% -10%, rgba(255,150,0,0.08), transparent 60%), var(--mn-bg);
-    padding: var(--cds-pad-lg);
+    padding: var(--pad-lg);
+    max-width: 1200px;
+    margin: 0 auto;
     display: flex;
     flex-direction: column;
-    gap: calc(var(--cds-gap-lg) * 1.4);
-    border-radius: var(--cds-radius);
+    gap: calc(var(--gap-lg) * 1.4);
+    border-radius: var(--radius);
   }
 
   .dash-brandbar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--cds-gap-md);
-    padding-bottom: var(--cds-gap-md);
+    gap: var(--gap-md);
+    padding-bottom: var(--gap-md);
     border-bottom: 3px solid var(--mn-orange);
+    flex-wrap: wrap;
   }
-  .dash-brandbar-left { display: flex; align-items: center; gap: var(--cds-gap-md); }
-  .dash-brandbar img {
-    height: 34px;
-    width: auto;
-    display: block;
-  }
-  .dash-brandbar-tag {
-    font-size: var(--cds-font-size-caption);
-    color: var(--mn-text-muted);
-    letter-spacing: 0.02em;
-  }
-  .dash-brandbar-updated {
-    font-size: var(--cds-font-size-caption);
-    color: var(--mn-text-faint);
-    white-space: nowrap;
-  }
+  .dash-brandbar-left { display: flex; align-items: center; gap: var(--gap-md); }
+  .dash-brandbar img { height: 34px; width: auto; display: block; }
+  .dash-brandbar-tag { font-size: var(--fs-caption); color: var(--mn-text-muted); letter-spacing: 0.02em; }
+  .dash-brandbar-updated { font-size: var(--fs-caption); color: var(--mn-text-faint); white-space: nowrap; }
 
   .dash-header h1 {
     font-family: var(--mn-font);
     font-weight: 700;
-    font-size: clamp(1.6rem, 2.4vw, var(--cds-font-size-title));
+    font-size: clamp(1.6rem, 2.4vw, var(--fs-title));
     letter-spacing: -0.01em;
-    margin: 0 0 var(--cds-gap-xs) 0;
+    margin: 0 0 var(--gap-xs) 0;
     color: var(--mn-text);
   }
   .dash-header h1 .dash-title-accent { color: var(--mn-orange); }
-  .dash-subtitle {
-    color: var(--mn-text-muted);
-    font-size: var(--cds-font-size-body);
-    margin: 0;
-    max-width: 78ch;
-    line-height: 1.55;
-  }
+  .dash-subtitle { color: var(--mn-text-muted); font-size: var(--fs-body); margin: 0; max-width: 78ch; line-height: 1.55; }
   .dash-subtitle b { color: var(--mn-orange); font-weight: 700; }
 
-  .dash-filter-row {
-    display: flex;
-    align-items: center;
-    gap: var(--cds-gap-sm);
-  }
-  .dash-filter-label {
-    font-size: var(--cds-font-size-caption);
-    color: var(--mn-text-muted);
-  }
+  .dash-filter-row { display: flex; align-items: center; gap: var(--gap-sm); }
+  .dash-filter-label { font-size: var(--fs-caption); color: var(--mn-text-muted); }
   .dash-select {
     background-color: var(--mn-panel-raised);
     color: var(--mn-text);
     border: 1px solid var(--mn-border);
-    border-radius: var(--cds-radius);
-    padding: var(--cds-pad-sm) calc(var(--cds-pad-lg) + 10px) var(--cds-pad-sm) var(--cds-pad-sm);
-    font-size: var(--cds-font-size-body);
+    border-radius: var(--radius);
+    padding: var(--pad-sm) calc(var(--pad-lg) + 10px) var(--pad-sm) var(--pad-sm);
+    font-size: var(--fs-body);
     font-family: var(--mn-font);
   }
 
-  .dash-section-head { display: flex; flex-direction: column; gap: 2px; margin-bottom: var(--cds-gap-sm); }
-  .dash-section-head h2 {
-    font-size: var(--cds-font-size-body);
-    font-weight: 700;
-    font-family: var(--mn-font);
-    margin: 0;
-    color: var(--mn-text);
-  }
-  .dash-section-desc { font-size: var(--cds-font-size-caption); color: var(--mn-text-muted); margin: 0; }
+  .dash-section-head { display: flex; flex-direction: column; gap: 2px; margin-bottom: var(--gap-sm); }
+  .dash-section-head h2 { font-size: var(--fs-body); font-weight: 700; font-family: var(--mn-font); margin: 0; color: var(--mn-text); }
+  .dash-section-desc { font-size: var(--fs-caption); color: var(--mn-text-muted); margin: 0; }
 
-  .dash-kpis {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
-    gap: var(--cds-gap-md);
-  }
+  .dash-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: var(--gap-md); }
   .dash-card {
     position: relative;
     background: linear-gradient(160deg, var(--mn-panel-raised), var(--mn-panel));
     border: 1px solid var(--mn-border);
-    border-radius: calc(var(--cds-radius) + 2px);
-    padding: var(--cds-pad-lg);
+    border-radius: calc(var(--radius) + 2px);
+    padding: var(--pad-lg);
     display: flex;
     flex-direction: column;
     gap: 6px;
@@ -125,77 +115,33 @@
     overflow: hidden;
     transition: transform 0.15s ease, border-color 0.15s ease;
   }
-  .dash-card::before {
-    content: "";
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 3px;
-    background: linear-gradient(90deg, var(--mn-orange), var(--mn-maroon));
-  }
+  .dash-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--mn-orange), var(--mn-maroon)); }
   .dash-card:hover { transform: translateY(-2px); border-color: var(--mn-orange-dark); }
-  .dash-card-icon {
-    width: 30px; height: 30px;
-    border-radius: 8px;
-    background: var(--mn-orange-soft);
-    color: var(--mn-orange);
-    display: flex; align-items: center; justify-content: center;
-    margin-bottom: 2px;
-  }
+  .dash-card-icon { width: 30px; height: 30px; border-radius: 8px; background: var(--mn-orange-soft); color: var(--mn-orange); display: flex; align-items: center; justify-content: center; margin-bottom: 2px; }
   .dash-card-icon svg { width: 16px; height: 16px; }
-  .dash-card-label {
-    font-size: var(--cds-font-size-caption);
-    color: var(--mn-text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-  }
-  .dash-card-value {
-    font-family: var(--mn-font);
-    font-weight: 700;
-    font-size: var(--cds-font-size-heading);
-    font-variant-numeric: tabular-nums;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    color: var(--mn-text);
-  }
-  .dash-card-sub { font-size: var(--cds-font-size-caption); color: var(--mn-text-faint); }
-  .dash-card-pending .dash-card-value { color: var(--mn-text-faint); font-size: var(--cds-font-size-body); font-weight: 600; }
+  .dash-card-label { font-size: var(--fs-caption); color: var(--mn-text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .dash-card-value { font-family: var(--mn-font); font-weight: 700; font-size: var(--fs-heading); font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--mn-text); }
+  .dash-card-sub { font-size: var(--fs-caption); color: var(--mn-text-faint); }
+  .dash-card-pending .dash-card-value { color: var(--mn-text-faint); font-size: var(--fs-body); font-weight: 600; }
   .dash-card-pending { border-style: dashed; background: transparent; }
   .dash-card-pending::before { background: var(--mn-border); }
 
-  .dash-growth-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    font-size: var(--cds-font-size-caption);
-    font-weight: 700;
-    padding: 2px 8px;
-    border-radius: 999px;
-    width: fit-content;
-  }
+  .dash-growth-badge { display: inline-flex; align-items: center; gap: 4px; font-size: var(--fs-caption); font-weight: 700; padding: 2px 8px; border-radius: 999px; width: fit-content; }
   .dash-growth-badge.up { color: var(--mn-green); background: rgba(62, 207, 142, 0.12); }
   .dash-growth-badge.down { color: var(--mn-red); background: rgba(255, 107, 107, 0.12); }
 
-  .dash-charts {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-    gap: var(--cds-gap-md);
-  }
+  .dash-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: var(--gap-md); }
   .dash-chart-card, .dash-table-card {
     background: var(--mn-panel);
     border: 1px solid var(--mn-border);
-    border-radius: calc(var(--cds-radius) + 2px);
-    padding: var(--cds-pad-lg);
+    border-radius: calc(var(--radius) + 2px);
+    padding: var(--pad-lg);
     min-width: 0;
     transition: border-color 0.15s ease;
   }
   .dash-chart-card:hover, .dash-table-card:hover { border-color: var(--mn-border); }
 
-  .dash-chart-box {
-    position: relative;
-    width: 100%;
-    min-height: 260px;
-  }
+  .dash-chart-box { position: relative; width: 100%; min-height: 260px; }
   .dash-chart-box svg { width: 100%; display: block; overflow: visible; }
   .dash-tooltip {
     position: absolute;
@@ -204,47 +150,42 @@
     border: 1px solid var(--mn-border);
     box-shadow: 0 4px 16px rgba(0,0,0,0.4);
     color: var(--mn-text);
-    border-radius: var(--cds-radius);
-    padding: var(--cds-pad-sm);
-    font-size: var(--cds-font-size-caption);
+    border-radius: var(--radius);
+    padding: var(--pad-sm);
+    font-size: var(--fs-caption);
     font-family: var(--mn-font);
     opacity: 0;
     transition: opacity 0.1s;
     white-space: nowrap;
     z-index: 2;
   }
-  .dash-legend {
-    display: flex;
-    gap: var(--cds-gap-md);
-    font-size: var(--cds-font-size-caption);
-    color: var(--mn-text-muted);
-    margin-top: var(--cds-gap-sm);
-  }
+  .dash-legend { display: flex; gap: var(--gap-md); font-size: var(--fs-caption); color: var(--mn-text-muted); margin-top: var(--gap-sm); }
   .dash-legend-item { display: flex; align-items: center; gap: 6px; }
   .dash-legend-swatch { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
 
   .dash-table-wrap { overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-body); }
-  th, td { text-align: left; padding: var(--cds-pad-sm); border-bottom: 1px solid var(--mn-border); white-space: nowrap; color: var(--mn-text); }
-  th { color: var(--mn-orange); font-weight: 700; font-size: var(--cds-font-size-caption); text-transform: uppercase; letter-spacing: 0.03em; }
+  table { width: 100%; border-collapse: collapse; font-size: var(--fs-body); }
+  th, td { text-align: left; padding: var(--pad-sm); border-bottom: 1px solid var(--mn-border); white-space: nowrap; color: var(--mn-text); }
+  th { color: var(--mn-orange); font-weight: 700; font-size: var(--fs-caption); text-transform: uppercase; letter-spacing: 0.03em; }
   tbody tr { transition: background 0.1s ease; }
   tbody tr:hover { background: var(--mn-panel-raised); }
 
-  .dash-notes { font-size: var(--cds-font-size-caption); color: var(--mn-text-muted); }
+  .dash-notes { font-size: var(--fs-caption); color: var(--mn-text-muted); }
   .dash-notes summary { cursor: pointer; color: var(--mn-text); }
 
   .dash-footer {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: var(--cds-gap-md);
-    padding-top: var(--cds-gap-md);
+    gap: var(--gap-md);
+    padding-top: var(--gap-md);
     border-top: 1px solid var(--mn-border);
-    font-size: var(--cds-font-size-caption);
+    font-size: var(--fs-caption);
     color: var(--mn-text-faint);
+    flex-wrap: wrap;
   }
 
-  .axis text { fill: var(--mn-text-muted); font-size: var(--cds-font-size-caption); font-family: var(--mn-font); }
+  .axis text { fill: var(--mn-text-muted); font-size: var(--fs-caption); font-family: var(--mn-font); }
   .axis path, .axis line { stroke: var(--mn-border); }
   .gridline line { stroke: var(--mn-border); opacity: 0.5; }
   .gridline path { display: none; }
@@ -265,15 +206,15 @@
     <h1>Meta Ads <span class="dash-title-accent">x</span> Vendas</h1>
     <p class="dash-subtitle">
       Entre novembro e dezembro, a Móveis Norte investiu
-      <b data-draw="textmark" data-source="totals" data-field="investimentoLabel" data-row="0">—</b>
+      <b id="sub-investimento">—</b>
       em Meta Ads e fechou
-      <b data-draw="textmark" data-source="totals" data-field="leads" data-row="0">—</b>
+      <b id="sub-leads">—</b>
       vendas atribuídas a anúncio, somando
-      <b data-draw="textmark" data-source="totals" data-field="receitaLabel" data-row="0">—</b>
+      <b id="sub-receita">—</b>
       (ROAS de
-      <b data-draw="textmark" data-source="totals" data-field="roasLabel" data-row="0">—</b>
+      <b id="sub-roas">—</b>
       , ticket médio de
-      <b data-draw="textmark" data-source="totals" data-field="ticketMedioLabel" data-row="0">—</b>
+      <b id="sub-ticket">—</b>
       ). Este painel traz só a parte que vem de anúncio — o faturamento total da loja ainda não está conectado aqui.
     </p>
   </header>
@@ -296,42 +237,42 @@
       <div class="dash-card">
         <div class="dash-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
         <div class="dash-card-label">Investimento em anúncios</div>
-        <div class="dash-card-value" data-draw="textmark" data-source="kpis" data-field="investimentoLabel" data-row="0">—</div>
+        <div class="dash-card-value" id="kpi-investimento">—</div>
       </div>
       <div class="dash-card">
         <div class="dash-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18M7 14l4-4 3 3 5-6"/></svg></div>
         <div class="dash-card-label">Receita atribuída a anúncio</div>
-        <div class="dash-card-value" data-draw="textmark" data-source="kpis" data-field="receitaLabel" data-row="0">—</div>
+        <div class="dash-card-value" id="kpi-receita">—</div>
       </div>
       <div class="dash-card">
         <div class="dash-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
         <div class="dash-card-label">ROAS</div>
-        <div class="dash-card-value" data-draw="textmark" data-source="kpis" data-field="roasLabel" data-row="0">—</div>
+        <div class="dash-card-value" id="kpi-roas">—</div>
       </div>
       <div class="dash-card">
         <div class="dash-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21a8 8 0 1 0-16 0M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/></svg></div>
         <div class="dash-card-label">Leads fechados</div>
-        <div class="dash-card-value" data-draw="textmark" data-source="kpis" data-field="leads" data-row="0">—</div>
+        <div class="dash-card-value" id="kpi-leads">—</div>
       </div>
       <div class="dash-card">
         <div class="dash-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></div>
         <div class="dash-card-label">Ticket médio</div>
-        <div class="dash-card-value" data-draw="textmark" data-source="kpis" data-field="ticketMedioLabel" data-row="0">—</div>
+        <div class="dash-card-value" id="kpi-ticket">—</div>
       </div>
       <div class="dash-card">
         <div class="dash-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
         <div class="dash-card-label">Custo por lead fechado</div>
-        <div class="dash-card-value" data-draw="textmark" data-source="kpis" data-field="custoPorLeadLabel" data-row="0">—</div>
+        <div class="dash-card-value" id="kpi-custolead">—</div>
       </div>
       <div class="dash-card">
         <div class="dash-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
         <div class="dash-card-label">Conversas iniciadas (Meta)</div>
-        <div class="dash-card-value" data-draw="textmark" data-source="kpis" data-field="resultados" data-row="0">—</div>
+        <div class="dash-card-value" id="kpi-resultados">—</div>
       </div>
       <div class="dash-card">
         <div class="dash-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/></svg></div>
         <div class="dash-card-label">Crescimento da receita (nov → dez)</div>
-        <div class="dash-growth-badge" data-draw="growthbadge" data-source="growth" data-field="receitaGrowthLabel" data-dir="receitaGrowthDir" data-row="0">—</div>
+        <div class="dash-growth-badge" id="kpi-growth">—</div>
       </div>
       <div class="dash-card dash-card-pending">
         <div class="dash-card-label">Faturamento total da loja</div>
@@ -342,19 +283,19 @@
   </section>
 
   <section class="dash-charts">
-    <div class="dash-chart-card" id="chart-investimento-receita" data-embeddable>
+    <div class="dash-chart-card" id="chart-investimento-receita">
       <div class="dash-section-head">
         <h2>Investimento x Receita por mês</h2>
         <p class="dash-section-desc">Quanto entrou em anúncio e quanto voltou em venda, mês a mês.</p>
       </div>
-      <div class="dash-chart-box" data-draw="chart1" data-source="monthly"></div>
+      <div class="dash-chart-box" id="chart1"></div>
     </div>
-    <div class="dash-chart-card" id="chart-roas" data-embeddable>
+    <div class="dash-chart-card" id="chart-roas">
       <div class="dash-section-head">
         <h2>ROAS por mês</h2>
         <p class="dash-section-desc">Retorno sobre o investimento — acima da linha pontilhada, cada real investido voltou multiplicado.</p>
       </div>
-      <div class="dash-chart-box" data-draw="chart2" data-source="monthly"></div>
+      <div class="dash-chart-box" id="chart2"></div>
     </div>
   </section>
 
@@ -364,15 +305,9 @@
       <p class="dash-section-desc">Móveis vendidos a partir de lead de anúncio, por quantidade.</p>
     </div>
     <div class="dash-table-wrap">
-      <table data-source="produtos_table" data-row-key="movel">
-        <thead>
-          <tr>
-            <th data-field="movel">Móvel</th>
-            <th data-field="quantidade">Quantidade</th>
-            <th data-field="valor">Valor total</th>
-          </tr>
-        </thead>
-        <tbody></tbody>
+      <table>
+        <thead><tr><th>Móvel</th><th>Quantidade</th><th>Valor total</th></tr></thead>
+        <tbody id="tbody-produtos"></tbody>
       </table>
     </div>
   </section>
@@ -383,17 +318,9 @@
       <p class="dash-section-desc">Vendas atribuídas a anúncio, cliente a cliente.</p>
     </div>
     <div class="dash-table-wrap">
-      <table data-source="leads_table" data-row-key="cliente">
-        <thead>
-          <tr>
-            <th data-field="cliente">Cliente</th>
-            <th data-field="movel">Móvel</th>
-            <th data-field="mes">Mês</th>
-            <th data-field="data_fechamento">Fechamento</th>
-            <th data-field="valor">Valor</th>
-          </tr>
-        </thead>
-        <tbody></tbody>
+      <table>
+        <thead><tr><th>Cliente</th><th>Móvel</th><th>Mês</th><th>Fechamento</th><th>Valor</th></tr></thead>
+        <tbody id="tbody-leads"></tbody>
       </table>
     </div>
   </section>
@@ -404,26 +331,16 @@
       <p class="dash-section-desc">Investimento e resultados por campanha, direto do Gerenciador de Anúncios.</p>
     </div>
     <div class="dash-table-wrap">
-      <table data-source="campaigns_table" data-row-key="campanha,mes">
-        <thead>
-          <tr>
-            <th data-field="campanha">Campanha</th>
-            <th data-field="mes">Mês</th>
-            <th data-field="investimento">Investimento</th>
-            <th data-field="impressoes">Impressões</th>
-            <th data-field="alcance">Alcance</th>
-            <th data-field="resultados">Resultados</th>
-            <th data-field="custo_por_resultado">Custo/Resultado</th>
-          </tr>
-        </thead>
-        <tbody></tbody>
+      <table>
+        <thead><tr><th>Campanha</th><th>Mês</th><th>Investimento</th><th>Impressões</th><th>Alcance</th><th>Resultados</th><th>Custo/Resultado</th></tr></thead>
+        <tbody id="tbody-campanhas"></tbody>
       </table>
     </div>
   </section>
 
   <details class="dash-notes">
     <summary>Como os números são calculados</summary>
-    <p>"Resultados" é a métrica de conversas por mensagem do Meta Ads (conta BM01MN), lida manualmente no Gerenciador de Anúncios em 11/12/2026 — os dados de dezembro vão até o dia 10. "Leads fechados", "Receita" e "Produtos que mais saíram" vêm da planilha de cruzamento com a Kommo (campo "Meta Ads fonte" = anúncio), que lista cada venda, o móvel, a quantidade e a data de fechamento. ROAS = Receita ÷ Investimento. Ticket médio = Receita ÷ leads fechados. Custo por lead fechado = Investimento ÷ leads fechados no período. Crescimento da receita compara o total de novembro com o de dezembro. O card "Faturamento total da loja" ainda não tem fonte conectada — ele só soma o que vem de anúncio. Nenhuma das fontes está conectada ao vivo nesta sessão — os arquivos precisam ser atualizados manualmente quando houver novos dados.</p>
+    <p>"Resultados" é a métrica de conversas por mensagem do Meta Ads (conta BM01MN), lida manualmente no Gerenciador de Anúncios em 11/12/2026 — os dados de dezembro vão até o dia 10. "Leads fechados", "Receita" e "Produtos que mais saíram" vêm da planilha de cruzamento com a Kommo (campo "Meta Ads fonte" = anúncio), que lista cada venda, o móvel, a quantidade e a data de fechamento. ROAS = Receita ÷ Investimento. Ticket médio = Receita ÷ leads fechados. Custo por lead fechado = Investimento ÷ leads fechados no período. Crescimento da receita compara o total de novembro com o de dezembro. O card "Faturamento total da loja" ainda não tem fonte conectada — ele só soma o que vem de anúncio. Os dados abaixo estão embutidos nesta página (não são atualizados sozinhos) — para atualizar, edite os CSVs em <code>data/</code> no repositório e peça para a Claude gerar uma nova versão.</p>
   </details>
 
   <div class="dash-footer">
@@ -435,393 +352,240 @@
 
 <script>
 (function () {
-  function fmtBRL(v) {
-    if (v == null || isNaN(v)) return '—';
-    return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-  }
-  function fmtInt(v) {
-    if (v == null || isNaN(v)) return '—';
-    return Math.round(v).toLocaleString('pt-BR');
-  }
-  function fmtRoas(v) {
-    if (v == null || isNaN(v)) return '—';
-    return v.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + 'x';
-  }
-  function fmtPct(v) {
-    if (v == null || isNaN(v)) return '—';
-    var sign = v > 0 ? '+' : '';
-    return sign + v.toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: 0 }) + '%';
-  }
-  function parseNum(v) {
-    if (v == null) return 0;
-    var n = parseFloat(String(v).replace(',', '.'));
-    return isNaN(n) ? 0 : n;
-  }
+  // ---- Dados embutidos (copiados de data/meta_ads.csv, data/vendas_anuncio.csv, data/produtos.csv) ----
+  var metaAds = [
+    { mes: 'Novembro', campanha: 'ETM MOVEIS_NORTE_28_11_2026', investimento: 19.70, impressoes: 2372, alcance: 1787, resultados: 12, custo_por_resultado: 1.64 },
+    { mes: 'Novembro', campanha: 'M ABO WPP E DIRECT 27/05', investimento: 596.91, impressoes: 56006, alcance: 15965, resultados: 296, custo_por_resultado: 2.02 },
+    { mes: 'Dezembro', campanha: 'ETM MOVEIS_NORTE_28_11_2026', investimento: 179.50, impressoes: 21391, alcance: 11660, resultados: 78, custo_por_resultado: 2.30 },
+    { mes: 'Dezembro', campanha: 'M ABO WPP E DIRECT 27/05', investimento: 0.00, impressoes: 0, alcance: 0, resultados: 1, custo_por_resultado: 0.00 }
+  ];
+  var vendasAnuncio = [
+    { cliente: 'Debro Acácio', movel: 'Mesa em L', mes: 'Novembro', data_fechamento: '2026-11-27', valor: 600 },
+    { cliente: 'Cristiane Silva de Freitas', movel: 'Rack Aztek', mes: 'Novembro', data_fechamento: '2026-11-27', valor: 400 },
+    { cliente: 'Ligia Malcher', movel: 'Balcão de atendimento', mes: 'Dezembro', data_fechamento: '2026-12-03', valor: 599 },
+    { cliente: 'Edenora Alvarenga', movel: 'Mesa de cabeceira', mes: 'Dezembro', data_fechamento: '2026-12-05', valor: 229 },
+    { cliente: 'Julie', movel: '5 Multiusos brancos', mes: 'Dezembro', data_fechamento: '2026-12-10', valor: 1250 },
+    { cliente: 'Rodrigo Abreu Santiago', movel: '2 Multiuso Multiflex cromato', mes: 'Dezembro', data_fechamento: '2026-12-11', valor: 600 }
+  ];
+  var produtos = [
+    { movel: 'Multiuso branco', quantidade: 5, valor: 1250 },
+    { movel: 'Mesa em L', quantidade: 1, valor: 600 },
+    { movel: 'Rack Aztek', quantidade: 1, valor: 400 },
+    { movel: 'Balcão de atendimento', quantidade: 1, valor: 599 },
+    { movel: 'Multiuso Multiflex Cromato', quantidade: 2, valor: 600 },
+    { movel: 'Mesa de cabeceira', quantidade: 1, valor: 229 }
+  ];
+
+  function fmtBRL(v) { if (v == null || isNaN(v)) return '—'; return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); }
+  function fmtInt(v) { if (v == null || isNaN(v)) return '—'; return Math.round(v).toLocaleString('pt-BR'); }
+  function fmtRoas(v) { if (v == null || isNaN(v)) return '—'; return v.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + 'x'; }
+  function fmtPct(v) { if (v == null || isNaN(v)) return '—'; var sign = v > 0 ? '+' : ''; return sign + v.toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: 0 }) + '%'; }
   var parseDate = d3.utcParse('%Y-%m-%d');
   var formatDate = d3.utcFormat('%d/%m/%Y');
 
-  function buildMonthRow(mes, metaRows, vendasRows) {
-    var metaM = (metaRows || []).filter(function (r) { return r.mes === mes; });
-    var vendasM = (vendasRows || []).filter(function (r) { return r.mes === mes; });
-    var investimento = metaM.reduce(function (s, r) { return s + parseNum(r.investimento); }, 0);
-    var resultados = metaM.reduce(function (s, r) { return s + parseNum(r.resultados); }, 0);
-    var receita = vendasM.reduce(function (s, r) { return s + parseNum(r.valor); }, 0);
+  function buildMonthRow(mes) {
+    var metaM = metaAds.filter(function (r) { return r.mes === mes; });
+    var vendasM = vendasAnuncio.filter(function (r) { return r.mes === mes; });
+    var investimento = metaM.reduce(function (s, r) { return s + r.investimento; }, 0);
+    var resultados = metaM.reduce(function (s, r) { return s + r.resultados; }, 0);
+    var receita = vendasM.reduce(function (s, r) { return s + r.valor; }, 0);
     var leads = vendasM.length;
     var roas = investimento > 0 ? receita / investimento : null;
     var custoPorLead = leads > 0 ? investimento / leads : null;
     var ticketMedio = leads > 0 ? receita / leads : null;
-    return {
-      mes: mes,
-      investimento: investimento,
-      receita: receita,
-      resultados: resultados,
-      leads: leads,
-      roas: roas,
-      roasLabel: fmtRoas(roas),
-      custoPorLead: custoPorLead,
-      custoPorLeadLabel: fmtBRL(custoPorLead),
-      ticketMedio: ticketMedio,
-      ticketMedioLabel: fmtBRL(ticketMedio),
-      investimentoLabel: fmtBRL(investimento),
-      receitaLabel: fmtBRL(receita),
-      resultadosLabel: fmtInt(resultados)
-    };
+    return { mes: mes, investimento: investimento, receita: receita, resultados: resultados, leads: leads, roas: roas, custoPorLead: custoPorLead, ticketMedio: ticketMedio };
   }
 
-  dash.calc('monthly', {
-    inputs: ['meta_ads', 'vendas_anuncio'],
-    title: 'Totais por mês',
-    description: 'Investimento, receita, ROAS e ticket médio agregados por mês a partir dos datasets de anúncios e vendas.',
-    fn: function (metaRows, vendasRows) {
-      return ['Novembro', 'Dezembro'].map(function (mes) {
-        return buildMonthRow(mes, metaRows, vendasRows);
-      });
-    }
-  });
+  var monthly = ['Novembro', 'Dezembro'].map(buildMonthRow);
 
-  dash.calc('totals', {
-    inputs: ['monthly'],
-    title: 'Total do período (nov–dez)',
-    description: 'Soma dos meses de novembro e dezembro.',
-    fn: function (monthlyRows) {
-      var rows = monthlyRows || [];
-      var investimento = rows.reduce(function (s, r) { return s + r.investimento; }, 0);
-      var receita = rows.reduce(function (s, r) { return s + r.receita; }, 0);
-      var resultados = rows.reduce(function (s, r) { return s + r.resultados; }, 0);
-      var leads = rows.reduce(function (s, r) { return s + r.leads; }, 0);
-      var roas = investimento > 0 ? receita / investimento : null;
-      var custoPorLead = leads > 0 ? investimento / leads : null;
-      var ticketMedio = leads > 0 ? receita / leads : null;
-      return [{
-        mes: 'Total',
-        investimento: investimento,
-        receita: receita,
-        resultados: resultados,
-        leads: leads,
-        roasLabel: fmtRoas(roas),
-        custoPorLeadLabel: fmtBRL(custoPorLead),
-        ticketMedioLabel: fmtBRL(ticketMedio),
-        investimentoLabel: fmtBRL(investimento),
-        receitaLabel: fmtBRL(receita),
-        resultadosLabel: fmtInt(resultados)
-      }];
-    }
-  });
+  function totalsOf(rows) {
+    var investimento = rows.reduce(function (s, r) { return s + r.investimento; }, 0);
+    var receita = rows.reduce(function (s, r) { return s + r.receita; }, 0);
+    var resultados = rows.reduce(function (s, r) { return s + r.resultados; }, 0);
+    var leads = rows.reduce(function (s, r) { return s + r.leads; }, 0);
+    var roas = investimento > 0 ? receita / investimento : null;
+    var custoPorLead = leads > 0 ? investimento / leads : null;
+    var ticketMedio = leads > 0 ? receita / leads : null;
+    return { investimento: investimento, receita: receita, resultados: resultados, leads: leads, roas: roas, custoPorLead: custoPorLead, ticketMedio: ticketMedio };
+  }
 
-  dash.calc('kpis', {
-    inputs: ['monthly', 'totals'],
-    title: 'Indicadores do período selecionado',
-    description: 'Reage ao filtro de período acima dos cartões.',
-    fn: function (monthlyRows, totalsRows) {
-      var mes = dash.params().mes || 'Todos';
-      if (mes === 'Todos') return totalsRows;
-      return (monthlyRows || []).filter(function (r) { return r.mes === mes; });
-    }
-  });
+  var totals = totalsOf(monthly);
 
-  dash.calc('growth', {
-    inputs: ['monthly'],
-    title: 'Crescimento novembro → dezembro',
-    description: 'Variação percentual da receita entre os dois meses, sempre sobre o total (não reage ao filtro).',
-    fn: function (monthlyRows) {
-      var rows = monthlyRows || [];
-      var nov = rows.find(function (r) { return r.mes === 'Novembro'; });
-      var dez = rows.find(function (r) { return r.mes === 'Dezembro'; });
-      if (!nov || !dez || !nov.receita) {
-        return [{ receitaGrowthLabel: '—', receitaGrowthDir: 'up' }];
-      }
-      var pct = ((dez.receita - nov.receita) / nov.receita) * 100;
-      return [{
-        receitaGrowthLabel: fmtPct(pct),
-        receitaGrowthDir: pct >= 0 ? 'up' : 'down'
-      }];
-    }
-  });
+  var nov = monthly[0], dez = monthly[1];
+  var growthPct = nov.receita ? ((dez.receita - nov.receita) / nov.receita) * 100 : null;
+  var growthDir = growthPct != null && growthPct >= 0 ? 'up' : 'down';
 
-  dash.calc('leads_table', {
-    inputs: ['vendas_anuncio'],
-    title: 'Leads fechados (tabela filtrada)',
-    description: 'Linhas da planilha de vendas por anúncio, filtradas pelo período selecionado.',
-    fn: function (rows) {
-      var mes = dash.params().mes || 'Todos';
-      var filtered = mes === 'Todos' ? (rows || []) : (rows || []).filter(function (r) { return r.mes === mes; });
-      return filtered.map(function (r) {
-        var d = parseDate(r.data_fechamento);
-        return {
-          cliente: r.cliente,
-          movel: r.movel,
-          mes: r.mes,
-          data_fechamento: d ? formatDate(d) : r.data_fechamento,
-          valor: fmtBRL(parseNum(r.valor))
-        };
-      });
-    }
-  });
+  function setText(id, text) { var el = document.getElementById(id); if (el) el.textContent = text; }
 
-  dash.calc('campaigns_table', {
-    inputs: ['meta_ads'],
-    title: 'Campanhas Meta Ads (tabela filtrada)',
-    description: 'Linhas do arquivo de campanhas do Meta Ads, filtradas pelo período selecionado.',
-    fn: function (rows) {
-      var mes = dash.params().mes || 'Todos';
-      var filtered = mes === 'Todos' ? (rows || []) : (rows || []).filter(function (r) { return r.mes === mes; });
-      return filtered.map(function (r) {
-        return {
-          campanha: r.campanha,
-          mes: r.mes,
-          investimento: fmtBRL(parseNum(r.investimento)),
-          impressoes: fmtInt(parseNum(r.impressoes)),
-          alcance: fmtInt(parseNum(r.alcance)),
-          resultados: fmtInt(parseNum(r.resultados)),
-          custo_por_resultado: fmtBRL(parseNum(r.custo_por_resultado))
-        };
-      });
-    }
-  });
+  function renderKpis(mes) {
+    var k = mes === 'Todos' ? totals : monthly.find(function (r) { return r.mes === mes; });
+    setText('kpi-investimento', fmtBRL(k.investimento));
+    setText('kpi-receita', fmtBRL(k.receita));
+    setText('kpi-roas', fmtRoas(k.roas));
+    setText('kpi-leads', fmtInt(k.leads));
+    setText('kpi-ticket', fmtBRL(k.ticketMedio));
+    setText('kpi-custolead', fmtBRL(k.custoPorLead));
+    setText('kpi-resultados', fmtInt(k.resultados));
 
-  dash.calc('produtos_table', {
-    inputs: ['produtos'],
-    title: 'Produtos mais vendidos',
-    description: 'Quantidade e valor total por tipo de móvel, ordenado do mais para o menos vendido. Não reage ao filtro de período (a planilha de origem não separa por mês nesta visão).',
-    fn: function (rows) {
-      var sorted = (rows || []).slice().sort(function (a, b) {
-        return parseNum(b.quantidade) - parseNum(a.quantidade);
-      });
-      return sorted.map(function (r) {
-        return {
-          movel: r.movel,
-          quantidade: fmtInt(parseNum(r.quantidade)),
-          valor: fmtBRL(parseNum(r.valor))
-        };
-      });
-    }
-  });
+    var growthEl = document.getElementById('kpi-growth');
+    growthEl.classList.remove('up', 'down');
+    growthEl.classList.add(growthDir);
+    growthEl.textContent = (growthDir === 'down' ? '↓ ' : '↑ ') + fmtPct(growthPct);
+  }
 
-  // Generic text-mark drawing: every element with data-draw="textmark" reads
-  // its own data-source / data-field / data-row (or data-where) attributes.
-  dash.draw('textmark', function (el) {
-    var source = el.getAttribute('data-source');
-    var field = el.getAttribute('data-field');
-    var rowAttr = el.getAttribute('data-row');
-    var whereAttr = el.getAttribute('data-where');
-    var res = dash.data(source);
-    if (!res || res.status !== 'ok' || !res.data || !res.data.length) {
-      el.textContent = '—';
-      return;
-    }
-    var row;
-    if (whereAttr) {
-      var parts = whereAttr.split('=');
-      row = res.data.find(function (r) { return String(r[parts[0]]) === parts[1]; });
-    } else {
-      row = res.data[rowAttr != null ? parseInt(rowAttr, 10) : 0];
-    }
-    var val = row && field ? row[field] : null;
-    el.textContent = (val === null || val === undefined || val === '') ? '—' : val;
-  });
+  function renderSubtitle() {
+    setText('sub-investimento', fmtBRL(totals.investimento));
+    setText('sub-leads', fmtInt(totals.leads));
+    setText('sub-receita', fmtBRL(totals.receita));
+    setText('sub-roas', fmtRoas(totals.roas));
+    setText('sub-ticket', fmtBRL(totals.ticketMedio));
+  }
 
-  // Growth badge: same idea as textmark, plus an up/down arrow and color class.
-  dash.draw('growthbadge', function (el) {
-    var source = el.getAttribute('data-source');
-    var field = el.getAttribute('data-field');
-    var dirField = el.getAttribute('data-dir');
-    var rowAttr = el.getAttribute('data-row');
-    var res = dash.data(source);
-    el.classList.remove('up', 'down');
-    if (!res || res.status !== 'ok' || !res.data || !res.data.length) {
-      el.textContent = '—';
-      return;
-    }
-    var row = res.data[rowAttr != null ? parseInt(rowAttr, 10) : 0];
-    var val = row && field ? row[field] : null;
-    var dir = row && dirField ? row[dirField] : 'up';
-    el.classList.add(dir === 'down' ? 'down' : 'up');
-    var arrow = dir === 'down' ? '↓' : '↑';
-    el.textContent = (val === null || val === undefined || val === '') ? '—' : (arrow + ' ' + val);
-  });
+  function renderProdutosTable() {
+    var sorted = produtos.slice().sort(function (a, b) { return b.quantidade - a.quantidade; });
+    var tbody = document.getElementById('tbody-produtos');
+    tbody.innerHTML = '';
+    sorted.forEach(function (r) {
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td>' + r.movel + '</td><td>' + fmtInt(r.quantidade) + '</td><td>' + fmtBRL(r.valor) + '</td>';
+      tbody.appendChild(tr);
+    });
+  }
 
-  // Filter select (static options, so set up as a plain listener, not a drawing).
-  var mesSelect = document.getElementById('mes-select');
-  mesSelect.addEventListener('change', function () {
-    dash.setParams({ mes: mesSelect.value === 'Todos' ? null : mesSelect.value });
-  });
-  dash.onData(function () {
-    var current = dash.params().mes || 'Todos';
-    if (mesSelect.value !== current) mesSelect.value = current;
-  });
+  function renderLeadsTable(mes) {
+    var filtered = mes === 'Todos' ? vendasAnuncio : vendasAnuncio.filter(function (r) { return r.mes === mes; });
+    var tbody = document.getElementById('tbody-leads');
+    tbody.innerHTML = '';
+    filtered.forEach(function (r) {
+      var d = parseDate(r.data_fechamento);
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td>' + r.cliente + '</td><td>' + r.movel + '</td><td>' + r.mes + '</td><td>' + (d ? formatDate(d) : r.data_fechamento) + '</td><td>' + fmtBRL(r.valor) + '</td>';
+      tbody.appendChild(tr);
+    });
+  }
+
+  function renderCampanhasTable(mes) {
+    var filtered = mes === 'Todos' ? metaAds : metaAds.filter(function (r) { return r.mes === mes; });
+    var tbody = document.getElementById('tbody-campanhas');
+    tbody.innerHTML = '';
+    filtered.forEach(function (r) {
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td>' + r.campanha + '</td><td>' + r.mes + '</td><td>' + fmtBRL(r.investimento) + '</td><td>' + fmtInt(r.impressoes) + '</td><td>' + fmtInt(r.alcance) + '</td><td>' + fmtInt(r.resultados) + '</td><td>' + fmtBRL(r.custo_por_resultado) + '</td>';
+      tbody.appendChild(tr);
+    });
+  }
 
   function makeTooltip(container) {
     var tip = document.createElement('div');
     tip.className = 'dash-tooltip';
     container.appendChild(tip);
     return {
-      show: function (html, x, y) {
-        tip.innerHTML = '';
-        tip.textContent = html;
-        tip.style.left = x + 'px';
-        tip.style.top = y + 'px';
-        tip.style.opacity = '1';
-      },
+      show: function (html, x, y) { tip.textContent = html; tip.style.left = x + 'px'; tip.style.top = y + 'px'; tip.style.opacity = '1'; },
       hide: function () { tip.style.opacity = '0'; }
     };
   }
 
-  // Chart 1: grouped bars, Investimento x Receita por mês
-  dash.draw('chart1', {
-    mount: function (el) {
-      el.replaceChildren();
-      var svg = d3.select(el).append('svg').attr('role', 'img')
-        .attr('aria-label', 'Investimento em anúncios e receita atribuída, por mês');
-      var g = svg.append('g');
-      var tooltip = makeTooltip(el);
-      var legend = d3.select(el.parentNode).select('.dash-legend');
-      if (legend.empty()) {
-        legend = d3.select(el.parentNode).append('div').attr('class', 'dash-legend');
-        legend.append('div').attr('class', 'dash-legend-item')
-          .html('<span class="dash-legend-swatch" style="background:' + 'var(--chart-c0)' + '"></span>Investimento');
-        legend.append('div').attr('class', 'dash-legend-item')
-          .html('<span class="dash-legend-swatch" style="background:' + 'var(--chart-c1)' + '"></span>Receita');
-      }
-      return { svg: svg, g: g, tooltip: tooltip };
-    },
-    update: function (el, made) {
-      var res = dash.data('monthly');
-      var width = Math.max(el.clientWidth || 320, 240);
-      var height = 260;
-      var margin = { top: 16, right: 12, bottom: 28, left: 56 };
-      made.svg.attr('viewBox', '0 0 ' + width + ' ' + height);
-      made.g.attr('transform', 'translate(' + margin.left + ',' + margin.top + ')');
-      if (res.status !== 'ok' || !res.data || !res.data.length) {
-        made.g.selectAll('*').remove();
-        return;
-      }
-      var data = res.data;
-      var innerW = width - margin.left - margin.right;
-      var innerH = height - margin.top - margin.bottom;
-      var colors = ['#ff9600', '#903212'];
+  function drawChart1() {
+    var el = document.getElementById('chart1');
+    el.innerHTML = '';
+    var svg = d3.select(el).append('svg').attr('role', 'img').attr('aria-label', 'Investimento em anúncios e receita atribuída, por mês');
+    var g = svg.append('g');
+    var tooltip = makeTooltip(el);
+    var legend = d3.select(el.parentNode).select('.dash-legend');
+    if (legend.empty()) {
+      legend = d3.select(el.parentNode).append('div').attr('class', 'dash-legend');
+      legend.append('div').attr('class', 'dash-legend-item').html('<span class="dash-legend-swatch" style="background:#ff9600"></span>Investimento');
+      legend.append('div').attr('class', 'dash-legend-item').html('<span class="dash-legend-swatch" style="background:#903212"></span>Receita');
+    }
 
-      var x0 = d3.scaleBand().domain(data.map(function (d) { return d.mes; })).range([0, innerW]).padding(0.3);
-      var x1 = d3.scaleBand().domain(['investimento', 'receita']).range([0, x0.bandwidth()]).padding(0.15);
-      var maxVal = d3.max(data, function (d) { return Math.max(d.investimento, d.receita); }) || 1;
-      var y = d3.scaleLinear().domain([0, maxVal * 1.15]).range([innerH, 0]).nice();
+    var width = Math.max(el.clientWidth || 320, 240);
+    var height = 260;
+    var margin = { top: 16, right: 12, bottom: 28, left: 56 };
+    svg.attr('viewBox', '0 0 ' + width + ' ' + height);
+    g.attr('transform', 'translate(' + margin.left + ',' + margin.top + ')');
+    var innerW = width - margin.left - margin.right;
+    var innerH = height - margin.top - margin.bottom;
+    var colors = ['#ff9600', '#903212'];
 
-      made.g.selectAll('*').remove();
+    var x0 = d3.scaleBand().domain(monthly.map(function (d) { return d.mes; })).range([0, innerW]).padding(0.3);
+    var x1 = d3.scaleBand().domain(['investimento', 'receita']).range([0, x0.bandwidth()]).padding(0.15);
+    var maxVal = d3.max(monthly, function (d) { return Math.max(d.investimento, d.receita); }) || 1;
+    var y = d3.scaleLinear().domain([0, maxVal * 1.15]).range([innerH, 0]).nice();
 
-      made.g.append('g').attr('class', 'gridline')
-        .call(d3.axisLeft(y).tickSize(-innerW).tickFormat('').ticks(5));
+    g.append('g').attr('class', 'gridline').call(d3.axisLeft(y).tickSize(-innerW).tickFormat('').ticks(5));
+    g.append('g').attr('class', 'axis').attr('transform', 'translate(0,' + innerH + ')').call(d3.axisBottom(x0).tickSizeOuter(0));
+    g.append('g').attr('class', 'axis').call(d3.axisLeft(y).ticks(5).tickFormat(function (v) { return 'R$' + (v / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + 'k'; }));
 
-      made.g.append('g').attr('class', 'axis')
-        .attr('transform', 'translate(0,' + innerH + ')')
-        .call(d3.axisBottom(x0).tickSizeOuter(0));
+    var groups = g.selectAll('.month-group').data(monthly).join('g').attr('class', 'month-group').attr('transform', function (d) { return 'translate(' + x0(d.mes) + ',0)'; });
 
-      made.g.append('g').attr('class', 'axis')
-        .call(d3.axisLeft(y).ticks(5).tickFormat(function (v) { return 'R$' + (v / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + 'k'; }));
-
-      var groups = made.g.selectAll('.month-group').data(data).join('g')
-        .attr('class', 'month-group')
-        .attr('transform', function (d) { return 'translate(' + x0(d.mes) + ',0)'; });
-
-      ['investimento', 'receita'].forEach(function (key, i) {
-        groups.append('rect')
-          .attr('x', x1(key))
-          .attr('width', x1.bandwidth())
-          .attr('y', function (d) { return y(d[key]); })
-          .attr('height', function (d) { return innerH - y(d[key]); })
-          .style('fill', colors[i])
-          .attr('rx', 2)
-          .on('mousemove', function (event, d) {
-            var label = key === 'investimento' ? 'Investimento' : 'Receita';
-            var pt = d3.pointer(event, el);
-            made.tooltip.show(d.mes + ' · ' + label + ': ' + fmtBRL(d[key]), pt[0] + 12, pt[1] + 12);
-          })
-          .on('mouseleave', function () { made.tooltip.hide(); });
-      });
-
-      document.documentElement.style.setProperty('--chart-c0', colors[0]);
-      document.documentElement.style.setProperty('--chart-c1', colors[1]);
-    },
-    unmount: function (el) { el.replaceChildren(); }
-  });
-
-  // Chart 2: ROAS por mês (single series bars with a 1x reference line)
-  dash.draw('chart2', {
-    mount: function (el) {
-      el.replaceChildren();
-      var svg = d3.select(el).append('svg').attr('role', 'img').attr('aria-label', 'ROAS por mês');
-      var g = svg.append('g');
-      var tooltip = makeTooltip(el);
-      return { svg: svg, g: g, tooltip: tooltip };
-    },
-    update: function (el, made) {
-      var res = dash.data('monthly');
-      var width = Math.max(el.clientWidth || 320, 240);
-      var height = 260;
-      var margin = { top: 16, right: 12, bottom: 28, left: 44 };
-      made.svg.attr('viewBox', '0 0 ' + width + ' ' + height);
-      made.g.attr('transform', 'translate(' + margin.left + ',' + margin.top + ')');
-      made.g.selectAll('*').remove();
-      if (res.status !== 'ok' || !res.data || !res.data.length) return;
-      var data = res.data;
-      var innerW = width - margin.left - margin.right;
-      var innerH = height - margin.top - margin.bottom;
-      var colors = ['#ff9600'];
-
-      var x = d3.scaleBand().domain(data.map(function (d) { return d.mes; })).range([0, innerW]).padding(0.4);
-      var maxRoas = d3.max(data, function (d) { return d.roas || 0; }) || 1;
-      var y = d3.scaleLinear().domain([0, Math.max(maxRoas * 1.2, 1.5)]).range([innerH, 0]).nice();
-
-      made.g.append('g').attr('class', 'gridline')
-        .call(d3.axisLeft(y).tickSize(-innerW).tickFormat('').ticks(5));
-
-      made.g.append('g').attr('class', 'axis')
-        .attr('transform', 'translate(0,' + innerH + ')')
-        .call(d3.axisBottom(x).tickSizeOuter(0));
-
-      made.g.append('g').attr('class', 'axis')
-        .call(d3.axisLeft(y).ticks(5).tickFormat(function (v) { return v.toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + 'x'; }));
-
-      made.g.append('line')
-        .attr('x1', 0).attr('x2', innerW)
-        .attr('y1', y(1)).attr('y2', y(1))
-        .style('stroke', '#9aa1a5')
-        .style('stroke-dasharray', '4,3');
-
-      made.g.selectAll('.roas-bar').data(data).join('rect')
-        .attr('class', 'roas-bar')
-        .attr('x', function (d) { return x(d.mes); })
-        .attr('width', x.bandwidth())
-        .attr('y', function (d) { return y(d.roas || 0); })
-        .attr('height', function (d) { return innerH - y(d.roas || 0); })
-        .style('fill', colors[0])
-        .attr('rx', 2)
+    ['investimento', 'receita'].forEach(function (key, i) {
+      groups.append('rect')
+        .attr('x', x1(key)).attr('width', x1.bandwidth())
+        .attr('y', function (d) { return y(d[key]); })
+        .attr('height', function (d) { return innerH - y(d[key]); })
+        .style('fill', colors[i]).attr('rx', 2)
         .on('mousemove', function (event, d) {
+          var label = key === 'investimento' ? 'Investimento' : 'Receita';
           var pt = d3.pointer(event, el);
-          made.tooltip.show(d.mes + ' · ROAS: ' + d.roasLabel, pt[0] + 12, pt[1] + 12);
+          tooltip.show(d.mes + ' · ' + label + ': ' + fmtBRL(d[key]), pt[0] + 12, pt[1] + 12);
         })
-        .on('mouseleave', function () { made.tooltip.hide(); });
-    },
-    unmount: function (el) { el.replaceChildren(); }
-  });
+        .on('mouseleave', function () { tooltip.hide(); });
+    });
+  }
+
+  function drawChart2() {
+    var el = document.getElementById('chart2');
+    el.innerHTML = '';
+    var svg = d3.select(el).append('svg').attr('role', 'img').attr('aria-label', 'ROAS por mês');
+    var g = svg.append('g');
+    var tooltip = makeTooltip(el);
+
+    var width = Math.max(el.clientWidth || 320, 240);
+    var height = 260;
+    var margin = { top: 16, right: 12, bottom: 28, left: 44 };
+    svg.attr('viewBox', '0 0 ' + width + ' ' + height);
+    g.attr('transform', 'translate(' + margin.left + ',' + margin.top + ')');
+    var innerW = width - margin.left - margin.right;
+    var innerH = height - margin.top - margin.bottom;
+
+    var x = d3.scaleBand().domain(monthly.map(function (d) { return d.mes; })).range([0, innerW]).padding(0.4);
+    var maxRoas = d3.max(monthly, function (d) { return d.roas || 0; }) || 1;
+    var y = d3.scaleLinear().domain([0, Math.max(maxRoas * 1.2, 1.5)]).range([innerH, 0]).nice();
+
+    g.append('g').attr('class', 'gridline').call(d3.axisLeft(y).tickSize(-innerW).tickFormat('').ticks(5));
+    g.append('g').attr('class', 'axis').attr('transform', 'translate(0,' + innerH + ')').call(d3.axisBottom(x).tickSizeOuter(0));
+    g.append('g').attr('class', 'axis').call(d3.axisLeft(y).ticks(5).tickFormat(function (v) { return v.toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + 'x'; }));
+
+    g.append('line').attr('x1', 0).attr('x2', innerW).attr('y1', y(1)).attr('y2', y(1)).style('stroke', '#9aa1a5').style('stroke-dasharray', '4,3');
+
+    g.selectAll('.roas-bar').data(monthly).join('rect')
+      .attr('class', 'roas-bar')
+      .attr('x', function (d) { return x(d.mes); }).attr('width', x.bandwidth())
+      .attr('y', function (d) { return y(d.roas || 0); })
+      .attr('height', function (d) { return innerH - y(d.roas || 0); })
+      .style('fill', '#ff9600').attr('rx', 2)
+      .on('mousemove', function (event, d) {
+        var pt = d3.pointer(event, el);
+        tooltip.show(d.mes + ' · ROAS: ' + fmtRoas(d.roas), pt[0] + 12, pt[1] + 12);
+      })
+      .on('mouseleave', function () { tooltip.hide(); });
+  }
+
+  function renderAll() {
+    var mes = document.getElementById('mes-select').value;
+    renderKpis(mes);
+    renderLeadsTable(mes);
+    renderCampanhasTable(mes);
+  }
+
+  document.getElementById('mes-select').addEventListener('change', renderAll);
+  window.addEventListener('resize', function () { drawChart1(); drawChart2(); });
+
+  renderSubtitle();
+  renderProdutosTable();
+  renderAll();
+  drawChart1();
+  drawChart2();
 })();
 </script>
 </body>

@@ -12,7 +12,10 @@ https://claude.ai/artifact/PoymWxfQfVZtNhHmWvfH1H
 - `data/vendas_anuncio.csv` — vendas atribuídas a anúncio (cruzamento com a Kommo).
 - `data/produtos.csv` — quantidade e valor por tipo de móvel vendido.
 
-## Importante
-Este `index.html` **não funciona sozinho** fora da Claude (abrindo direto no navegador ou publicando no GitHub Pages, por exemplo). Ele depende de um runtime (`dash.calc`, `dash.draw`, `dash.data`...) que só existe dentro do artefato na Claude, que é quem lê os CSVs e alimenta os cálculos e gráficos. Este repositório serve como **cópia de segurança do código-fonte e dos dados**, não como um site publicável neste formato.
+## Versão standalone (a que você hospeda — Hostinger, etc.)
+O `index.html` da raiz deste repositório é uma versão **independente**, com os dados embutidos direto no HTML e a biblioteca de gráficos (`d3.min.js`) incluída em `assets/vendor/` — não depende de nenhum serviço externo nem da Claude para rodar. É essa versão que deve ser enviada para a Hostinger (ou qualquer outra hospedagem).
 
-Para atualizar os dados, edite os CSVs em `data/` e peça para a Claude atualizar o artefato com os novos números.
+Para subir: envie a pasta inteira (`index.html`, `assets/`) mantendo a mesma estrutura — o `index.html` referencia `./assets/logo-moveis-norte.png` e `./assets/vendor/d3.min.js` por caminho relativo.
+
+## Atualizando os dados
+Os números (investimento, vendas, produtos) estão embutidos direto no `<script>` do `index.html`, nos arrays `metaAds`, `vendasAnuncio` e `produtos` — além disso nos CSVs em `data/`, que servem de fonte de referência. Para atualizar, peça para a Claude gerar uma nova versão com os números novos (ela atualiza os dois lugares e testa antes de enviar).
