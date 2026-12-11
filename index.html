@@ -358,7 +358,7 @@
 
   <details class="dash-notes">
     <summary>Como os números são calculados</summary>
-    <p>"Resultados" é a métrica de conversas por mensagem do Meta Ads (conta BM01MN), lida manualmente no Gerenciador de Anúncios em 11/12/2026 — os dados de dezembro vão até o dia 10. "Leads fechados", "Receita" e "Produtos que mais saíram" vêm da planilha de cruzamento com a Kommo (campo "Meta Ads fonte" = anúncio), que lista cada venda, o móvel, a quantidade e a data de fechamento. ROAS = Receita ÷ Investimento. Ticket médio = Receita ÷ leads fechados. Custo por lead fechado = Investimento ÷ leads fechados no período. Crescimento da receita compara o total de novembro com o de dezembro (considera só a receita de anúncio). "Faturamento total da loja" soma a receita de anúncio com as vendas fora de anúncio informadas manualmente por Pedro (dezembro) — esse card sempre mostra o total do período inteiro, mesmo com um mês filtrado acima. Os dados abaixo estão embutidos nesta página (não são atualizados sozinhos) — para atualizar, edite os CSVs em <code>data/</code> no repositório e peça para a Claude gerar uma nova versão.</p>
+    <p>"Resultados" é a métrica de conversas por mensagem do Meta Ads (conta BM01MN), lida manualmente no Gerenciador de Anúncios em 11/12/2026 — os dados de dezembro vão até o dia 10. "Leads fechados", "Receita" e "Produtos que mais saíram" vêm da planilha de cruzamento com a Kommo (campo "Meta Ads fonte" = anúncio), que lista cada venda, o móvel, a quantidade e a data de fechamento. ROAS = Receita ÷ Investimento. Ticket médio = Receita ÷ leads fechados. Custo por lead fechado = Investimento ÷ leads fechados no período. Crescimento da receita compara o total de novembro com o de dezembro (considera só a receita de anúncio). "Faturamento total da loja" soma a receita de anúncio com as vendas fora de anúncio informadas manualmente por Pedro (dezembro) — esse card reage ao filtro de período acima; em novembro, como ainda não há dados fora de anúncio, ele mostra só o valor de anúncio. Os dados abaixo estão embutidos nesta página (não são atualizados sozinhos) — para atualizar, edite os CSVs em <code>data/</code> no repositório e peça para a Claude gerar uma nova versão.</p>
   </details>
 
   <div class="dash-footer">
@@ -462,6 +462,12 @@
     growthEl.classList.remove('up', 'down');
     growthEl.classList.add(growthDir);
     growthEl.textContent = (growthDir === 'down' ? '↓ ' : '↑ ') + fmtPct(growthPct);
+
+    setText('kpi-faturamento', fmtBRL(k.faturamentoTotal));
+    var pctLabel = k.pctAnuncio != null ? k.pctAnuncio.toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + '%' : '—';
+    setText('kpi-pct-anuncio', k.receitaFora > 0
+      ? ('Anúncio = ' + pctLabel + ' do total · resto fora de anúncio')
+      : 'Todo o valor vem de anúncio (sem dados fora de anúncio neste período)');
   }
 
   function renderSubtitle() {
@@ -472,8 +478,6 @@
     setText('sub-ticket', fmtBRL(totals.ticketMedio));
     setText('sub-faturamento', fmtBRL(totals.faturamentoTotal));
     setText('sub-pct-anuncio', totals.pctAnuncio != null ? totals.pctAnuncio.toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + '%' : '—');
-    setText('kpi-faturamento', fmtBRL(totals.faturamentoTotal));
-    setText('kpi-pct-anuncio', totals.pctAnuncio != null ? ('Anúncio = ' + totals.pctAnuncio.toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + '% do total · resto fora de anúncio') : '—');
   }
 
   function renderForaAnuncioTable() {
