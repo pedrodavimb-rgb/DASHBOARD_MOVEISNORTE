@@ -199,32 +199,28 @@
       <img src="./assets/logo-moveis-norte.png" alt="Móveis Norte">
       <span class="dash-brandbar-tag">O norte do seu novo lar começa aqui</span>
     </div>
-    <span class="dash-brandbar-updated">Atualizado em 11/12/2026</span>
+    <span class="dash-brandbar-updated">Atualizado em 16/12/2026</span>
   </div>
 
   <header class="dash-header">
     <h1>Meta Ads <span class="dash-title-accent">x</span> Vendas</h1>
     <p class="dash-subtitle">
-      Entre novembro e dezembro, a Móveis Norte investiu
+      De 01 a 15 de dezembro — já com a campanha atual (iniciada em 28/11) rodando cheia e o processo comercial estabilizado — a campanha investiu
       <b id="sub-investimento">—</b>
-      em Meta Ads e fechou
-      <b id="sub-leads">—</b>
-      vendas atribuídas a anúncio, somando
+      e gerou
       <b id="sub-receita">—</b>
-      (ROAS de
+      em vendas atribuídas (ROAS de
       <b id="sub-roas">—</b>
-      , ticket médio de
-      <b id="sub-ticket">—</b>
-      ). Somando as vendas fora de anúncio, o faturamento total do período é
+      ). Somando as vendas de balcão, o faturamento total da loja no período foi
       <b id="sub-faturamento">—</b>
       — o anúncio respondeu por
       <b id="sub-pct-anuncio">—</b>
-      desse total.
+      desse total. Novembro fica fora desses números: foi período de adaptação do processo comercial e de outra campanha.
     </p>
   </header>
 
   <div class="dash-filter-row">
-    <label for="mes-select" class="dash-filter-label">Período</label>
+    <label for="mes-select" class="dash-filter-label">Período (histórico e tabelas abaixo)</label>
     <select id="mes-select" class="dash-select" aria-label="Filtrar por mês">
       <option value="Todos">Todos os períodos</option>
       <option value="Novembro">Novembro</option>
@@ -234,55 +230,75 @@
 
   <section>
     <div class="dash-section-head">
-      <h2>Visão geral</h2>
-      <p class="dash-section-desc">Indicadores do período selecionado acima.</p>
+      <h2>Tráfego — campanha atual (01 a 15/12)</h2>
+      <p class="dash-section-desc">Só a campanha ETM_MOVEIS_NORTE_28_11_2026, ativa desde 28/11. Não inclui novembro (adaptação + outra campanha).</p>
     </div>
-    <div class="dash-kpis" aria-label="Indicadores do período selecionado">
+    <div class="dash-kpis" aria-label="Indicadores de tráfego, 01 a 15 de dezembro">
       <div class="dash-card">
         <div class="dash-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
-        <div class="dash-card-label">Investimento em anúncios</div>
-        <div class="dash-card-value" id="kpi-investimento">—</div>
+        <div class="dash-card-label">Investimento</div>
+        <div class="dash-card-value" id="kpi-t-investimento">—</div>
+      </div>
+      <div class="dash-card">
+        <div class="dash-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <div class="dash-card-label">Conversas iniciadas</div>
+        <div class="dash-card-value" id="kpi-t-resultados">—</div>
+        <div class="dash-card-sub" id="kpi-t-custoconversa">—</div>
       </div>
       <div class="dash-card">
         <div class="dash-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18M7 14l4-4 3 3 5-6"/></svg></div>
-        <div class="dash-card-label">Receita atribuída a anúncio</div>
-        <div class="dash-card-value" id="kpi-receita">—</div>
+        <div class="dash-card-label">Receita atribuída</div>
+        <div class="dash-card-value" id="kpi-t-receita">—</div>
       </div>
       <div class="dash-card">
         <div class="dash-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
         <div class="dash-card-label">ROAS</div>
-        <div class="dash-card-value" id="kpi-roas">—</div>
+        <div class="dash-card-value" id="kpi-t-roas">—</div>
       </div>
       <div class="dash-card">
         <div class="dash-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21a8 8 0 1 0-16 0M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/></svg></div>
-        <div class="dash-card-label">Leads fechados</div>
-        <div class="dash-card-value" id="kpi-leads">—</div>
+        <div class="dash-card-label">Vendas atribuídas</div>
+        <div class="dash-card-value" id="kpi-t-leads">—</div>
       </div>
       <div class="dash-card">
         <div class="dash-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></div>
-        <div class="dash-card-label">Ticket médio</div>
-        <div class="dash-card-value" id="kpi-ticket">—</div>
+        <div class="dash-card-label">Ticket médio (anúncio)</div>
+        <div class="dash-card-value" id="kpi-t-ticket">—</div>
       </div>
       <div class="dash-card">
         <div class="dash-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
         <div class="dash-card-label">Custo por lead fechado</div>
-        <div class="dash-card-value" id="kpi-custolead">—</div>
+        <div class="dash-card-value" id="kpi-t-custolead">—</div>
       </div>
-      <div class="dash-card">
-        <div class="dash-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
-        <div class="dash-card-label">Conversas iniciadas (Meta)</div>
-        <div class="dash-card-value" id="kpi-resultados">—</div>
-      </div>
-      <div class="dash-card">
-        <div class="dash-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/></svg></div>
-        <div class="dash-card-label">Crescimento da receita (nov → dez)</div>
-        <div class="dash-growth-badge" id="kpi-growth">—</div>
-      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="dash-section-head">
+      <h2>Empresa — faturamento total da loja (01 a 15/12)</h2>
+      <p class="dash-section-desc">Anúncio + vendas de balcão, mesmo período. O negócio inteiro, não só o tráfego pago.</p>
+    </div>
+    <div class="dash-kpis" aria-label="Indicadores da empresa, 01 a 15 de dezembro">
       <div class="dash-card">
         <div class="dash-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h10"/></svg></div>
-        <div class="dash-card-label">Faturamento total da loja</div>
-        <div class="dash-card-value" id="kpi-faturamento">—</div>
-        <div class="dash-card-sub" id="kpi-pct-anuncio">—</div>
+        <div class="dash-card-label">Faturamento total</div>
+        <div class="dash-card-value" id="kpi-e-faturamento">—</div>
+        <div class="dash-card-sub" id="kpi-e-pctsub">—</div>
+      </div>
+      <div class="dash-card">
+        <div class="dash-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21a8 8 0 1 0-16 0M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/></svg></div>
+        <div class="dash-card-label">Vendas totais</div>
+        <div class="dash-card-value" id="kpi-e-vendas">—</div>
+      </div>
+      <div class="dash-card">
+        <div class="dash-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></div>
+        <div class="dash-card-label">Ticket médio geral</div>
+        <div class="dash-card-value" id="kpi-e-ticket">—</div>
+      </div>
+      <div class="dash-card">
+        <div class="dash-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18M7 14l4-4 3 3 5-6"/></svg></div>
+        <div class="dash-card-label">% vindo de anúncio</div>
+        <div class="dash-card-value" id="kpi-e-pct">—</div>
       </div>
     </div>
   </section>
@@ -290,15 +306,15 @@
   <section class="dash-charts">
     <div class="dash-chart-card" id="chart-investimento-receita">
       <div class="dash-section-head">
-        <h2>Investimento x Receita por mês</h2>
-        <p class="dash-section-desc">Quanto entrou em anúncio e quanto voltou em venda, mês a mês.</p>
+        <h2>Investimento x Receita por mês (histórico)</h2>
+        <p class="dash-section-desc">Quanto entrou em anúncio e quanto voltou em venda, mês a mês. Novembro mistura adaptação e outra campanha — não comparável 1:1 com os cards acima.</p>
       </div>
       <div class="dash-chart-box" id="chart1"></div>
     </div>
     <div class="dash-chart-card" id="chart-roas">
       <div class="dash-section-head">
-        <h2>ROAS por mês</h2>
-        <p class="dash-section-desc">Retorno sobre o investimento — acima da linha pontilhada, cada real investido voltou multiplicado.</p>
+        <h2>ROAS por mês (histórico)</h2>
+        <p class="dash-section-desc">Retorno sobre o investimento — acima da linha pontilhada, cada real investido voltou multiplicado. Novembro não é comparável (adaptação + outra campanha).</p>
       </div>
       <div class="dash-chart-box" id="chart2"></div>
     </div>
@@ -358,7 +374,7 @@
 
   <details class="dash-notes">
     <summary>Como os números são calculados</summary>
-    <p>"Resultados" é a métrica de conversas por mensagem do Meta Ads (conta BM01MN), lida manualmente no Gerenciador de Anúncios em 11/12/2026 — os dados de dezembro vão até o dia 10. "Leads fechados", "Receita" e "Produtos que mais saíram" vêm da planilha de cruzamento com a Kommo (campo "Meta Ads fonte" = anúncio), que lista cada venda, o móvel, a quantidade e a data de fechamento. ROAS = Receita ÷ Investimento. Ticket médio = Receita ÷ leads fechados. Custo por lead fechado = Investimento ÷ leads fechados no período. Crescimento da receita compara o total de novembro com o de dezembro (considera só a receita de anúncio). "Faturamento total da loja" soma a receita de anúncio com as vendas fora de anúncio informadas manualmente por Pedro (dezembro) — esse card reage ao filtro de período acima; em novembro, como ainda não há dados fora de anúncio, ele mostra só o valor de anúncio. Os dados abaixo estão embutidos nesta página (não são atualizados sozinhos) — para atualizar, edite os CSVs em <code>data/</code> no repositório e peça para a Claude gerar uma nova versão.</p>
+    <p>Os cards de <b>Tráfego</b> e <b>Empresa</b>, no topo, usam só a janela de 01 a 15/12 e só a campanha ETM_MOVEIS_NORTE_28_11_2026 (ativa desde 28/11) — novembro fica de fora porque foi período de adaptação do processo comercial e de outra campanha, e misturar os dois distorceria ROAS, ticket médio e custo por lead. "Conversas iniciadas" vem do Gerenciador de Anúncios do Meta (conta BM01MN), lido em 16/12/2026. "Vendas atribuídas" e "Receita" vêm do cruzamento com a Kommo (campo "Meta Ads fonte" = anúncio), filtrado pela data de fechamento entre 01/12 e 15/12. ROAS = Receita de anúncio ÷ Investimento. Ticket médio = Receita ÷ vendas atribuídas. Custo por lead fechado = Investimento ÷ vendas atribuídas. "Empresa" soma essa receita de anúncio com as vendas de balcão informadas manualmente por Pedro (todas de dezembro). Os gráficos e a tabela de filtro por período mais abaixo mostram a série histórica completa (nov+dez, todas as campanhas) só como referência — não são comparáveis 1:1 com os cards do topo. Os dados estão embutidos nesta página (não são atualizados sozinhos) — para atualizar, edite os CSVs em <code>data/</code> no repositório e peça para a Claude gerar uma nova versão.</p>
   </details>
 
   <div class="dash-footer">
@@ -374,7 +390,7 @@
   var metaAds = [
     { mes: 'Novembro', campanha: 'ETM MOVEIS_NORTE_28_11_2026', investimento: 19.70, impressoes: 2372, alcance: 1787, resultados: 12, custo_por_resultado: 1.64 },
     { mes: 'Novembro', campanha: 'M ABO WPP E DIRECT 27/05', investimento: 596.91, impressoes: 56006, alcance: 15965, resultados: 296, custo_por_resultado: 2.02 },
-    { mes: 'Dezembro', campanha: 'ETM MOVEIS_NORTE_28_11_2026', investimento: 179.50, impressoes: 21391, alcance: 11660, resultados: 78, custo_por_resultado: 2.30 },
+    { mes: 'Dezembro', campanha: 'ETM MOVEIS_NORTE_28_11_2026', investimento: 504.97, impressoes: 53131, alcance: 22339, resultados: 181, custo_por_resultado: 2.79 },
     { mes: 'Dezembro', campanha: 'M ABO WPP E DIRECT 27/05', investimento: 0.00, impressoes: 0, alcance: 0, resultados: 1, custo_por_resultado: 0.00 }
   ];
   var vendasAnuncio = [
@@ -383,7 +399,12 @@
     { cliente: 'Ligia Malcher', movel: 'Balcão de atendimento', mes: 'Dezembro', data_fechamento: '2026-12-03', valor: 599 },
     { cliente: 'Edenora Alvarenga', movel: 'Mesa de cabeceira', mes: 'Dezembro', data_fechamento: '2026-12-05', valor: 229 },
     { cliente: 'Julie', movel: '5 Multiusos brancos', mes: 'Dezembro', data_fechamento: '2026-12-10', valor: 1250 },
-    { cliente: 'Rodrigo Abreu Santiago', movel: '2 Multiuso Multiflex cromato', mes: 'Dezembro', data_fechamento: '2026-12-11', valor: 600 }
+    { cliente: 'Rodrigo Abreu Santiago', movel: '2 Multiuso Multiflex cromato', mes: 'Dezembro', data_fechamento: '2026-12-11', valor: 600 },
+    { cliente: 'Alex Bruno Cidade Bentes', movel: 'Mesa gavetão', mes: 'Dezembro', data_fechamento: '2026-12-11', valor: 270 },
+    { cliente: 'Cleonice Mendes de Freitas', movel: 'Multiuso com porta', mes: 'Dezembro', data_fechamento: '2026-12-14', valor: 400 },
+    { cliente: 'Amanda Caroline Costa', movel: 'Multiuso com e sem porta', mes: 'Dezembro', data_fechamento: '2026-12-14', valor: 700 },
+    { cliente: 'Raimundo dos Reis Ribeiro Filho', movel: 'Balcão para cozinha', mes: 'Dezembro', data_fechamento: '2026-12-15', valor: 599.90 },
+    { cliente: 'Rosianni Lopes Moreira', movel: 'Armário suspenso com nicho', mes: 'Dezembro', data_fechamento: '2026-12-15', valor: 299.90 }
   ];
   var produtos = [
     { movel: 'Multiuso branco', quantidade: 5, valor: 1250 },
@@ -391,14 +412,31 @@
     { movel: 'Rack Aztek', quantidade: 1, valor: 400 },
     { movel: 'Balcão de atendimento', quantidade: 1, valor: 599 },
     { movel: 'Multiuso Multiflex Cromato', quantidade: 2, valor: 600 },
-    { movel: 'Mesa de cabeceira', quantidade: 1, valor: 229 }
+    { movel: 'Mesa de cabeceira', quantidade: 1, valor: 229 },
+    { movel: 'Mesa gavetão', quantidade: 1, valor: 270 },
+    { movel: 'Multiuso com porta', quantidade: 2, valor: 800 },
+    { movel: 'Multiuso sem porta', quantidade: 1, valor: 300 },
+    { movel: 'Balcão para cozinha', quantidade: 1, valor: 599.90 },
+    { movel: 'Armário suspenso com nicho', quantidade: 1, valor: 299.90 }
   ];
   var vendasForaAnuncio = [
     { cliente: 'Rita de Cassia Santos Godinho', valor: 300, mes: 'Dezembro' },
-    { cliente: 'André Silva Duarte', valor: 250, mes: 'Dezembro' },
-    { cliente: 'Alaf Marcos (Lopes)', valor: 600, mes: 'Dezembro' },
-    { cliente: 'Fernanda Pereira Gama (Gilcimara Gama)', valor: 600, mes: 'Dezembro' }
+    { cliente: 'André Silva Duarte', valor: 249.99, mes: 'Dezembro' },
+    { cliente: 'Alaf Marcos Guimarães Lopes', valor: 599.90, mes: 'Dezembro' },
+    { cliente: 'Fernanda Pereira Gama', valor: 599.90, mes: 'Dezembro' },
+    { cliente: 'Acsa Muniz Lima', valor: 349.90, mes: 'Dezembro' },
+    { cliente: 'Yara Gabriel Pantoja', valor: 300, mes: 'Dezembro' },
+    { cliente: 'Cliente Consumidor (Cantinho do Café)', valor: 249, mes: 'Dezembro' },
+    { cliente: 'Edeval Correa Sousa', valor: 300, mes: 'Dezembro' },
+    { cliente: 'Cliente Consumidor (Mesa de Cabeceira)', valor: 179, mes: 'Dezembro' },
+    { cliente: 'Cliente Consumidor (Rack Azteca)', valor: 399.90, mes: 'Dezembro' }
   ];
+
+  // Janela da campanha atual, usada pelos cards de Tráfego/Empresa
+  var PERIODO_INICIO = '2026-12-01';
+  var PERIODO_FIM = '2026-12-15';
+  var CAMPANHA_ATUAL = 'ETM MOVEIS_NORTE_28_11_2026';
+  function inPeriodo(dateStr) { return dateStr >= PERIODO_INICIO && dateStr <= PERIODO_FIM; }
 
   function fmtBRL(v) { if (v == null || isNaN(v)) return '—'; return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); }
   function fmtInt(v) { if (v == null || isNaN(v)) return '—'; return Math.round(v).toLocaleString('pt-BR'); }
@@ -448,36 +486,54 @@
 
   function setText(id, text) { var el = document.getElementById(id); if (el) el.textContent = text; }
 
-  function renderKpis(mes) {
-    var k = mes === 'Todos' ? totals : monthly.find(function (r) { return r.mes === mes; });
-    setText('kpi-investimento', fmtBRL(k.investimento));
-    setText('kpi-receita', fmtBRL(k.receita));
-    setText('kpi-roas', fmtRoas(k.roas));
-    setText('kpi-leads', fmtInt(k.leads));
-    setText('kpi-ticket', fmtBRL(k.ticketMedio));
-    setText('kpi-custolead', fmtBRL(k.custoPorLead));
-    setText('kpi-resultados', fmtInt(k.resultados));
+  // ---- Tráfego (campanha atual, 01-15/12) e Empresa (faturamento total, 01-15/12) ----
+  var metaAtual = metaAds.filter(function (r) { return r.mes === 'Dezembro' && r.campanha === CAMPANHA_ATUAL; });
+  var vendasAtual = vendasAnuncio.filter(function (r) { return inPeriodo(r.data_fechamento); });
+  var trafegoAtual = (function () {
+    var investimento = metaAtual.reduce(function (s, r) { return s + r.investimento; }, 0);
+    var resultados = metaAtual.reduce(function (s, r) { return s + r.resultados; }, 0);
+    var receita = vendasAtual.reduce(function (s, r) { return s + r.valor; }, 0);
+    var leads = vendasAtual.length;
+    var roas = investimento > 0 ? receita / investimento : null;
+    var custoPorLead = leads > 0 ? investimento / leads : null;
+    var ticketMedio = leads > 0 ? receita / leads : null;
+    var custoPorConversa = resultados > 0 ? investimento / resultados : null;
+    return { investimento: investimento, receita: receita, resultados: resultados, leads: leads, roas: roas, custoPorLead: custoPorLead, ticketMedio: ticketMedio, custoPorConversa: custoPorConversa };
+  })();
+  var empresaAtual = (function () {
+    var receitaFora = vendasForaAnuncio.reduce(function (s, r) { return s + r.valor; }, 0);
+    var vendasFora = vendasForaAnuncio.length;
+    var faturamentoTotal = trafegoAtual.receita + receitaFora;
+    var vendasTotais = trafegoAtual.leads + vendasFora;
+    var ticketMedioGeral = vendasTotais > 0 ? faturamentoTotal / vendasTotais : null;
+    var pctAnuncio = faturamentoTotal > 0 ? (trafegoAtual.receita / faturamentoTotal) * 100 : null;
+    return { faturamentoTotal: faturamentoTotal, vendasTotais: vendasTotais, ticketMedioGeral: ticketMedioGeral, pctAnuncio: pctAnuncio };
+  })();
 
-    var growthEl = document.getElementById('kpi-growth');
-    growthEl.classList.remove('up', 'down');
-    growthEl.classList.add(growthDir);
-    growthEl.textContent = (growthDir === 'down' ? '↓ ' : '↑ ') + fmtPct(growthPct);
+  function renderTrafegoEmpresa() {
+    setText('kpi-t-investimento', fmtBRL(trafegoAtual.investimento));
+    setText('kpi-t-resultados', fmtInt(trafegoAtual.resultados));
+    setText('kpi-t-custoconversa', trafegoAtual.custoPorConversa != null ? ('Custo/conversa: ' + fmtBRL(trafegoAtual.custoPorConversa)) : '—');
+    setText('kpi-t-receita', fmtBRL(trafegoAtual.receita));
+    setText('kpi-t-roas', fmtRoas(trafegoAtual.roas));
+    setText('kpi-t-leads', fmtInt(trafegoAtual.leads));
+    setText('kpi-t-ticket', fmtBRL(trafegoAtual.ticketMedio));
+    setText('kpi-t-custolead', fmtBRL(trafegoAtual.custoPorLead));
 
-    setText('kpi-faturamento', fmtBRL(k.faturamentoTotal));
-    var pctLabel = k.pctAnuncio != null ? k.pctAnuncio.toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + '%' : '—';
-    setText('kpi-pct-anuncio', k.receitaFora > 0
-      ? ('Anúncio = ' + pctLabel + ' do total · resto fora de anúncio')
-      : 'Todo o valor vem de anúncio (sem dados fora de anúncio neste período)');
+    setText('kpi-e-faturamento', fmtBRL(empresaAtual.faturamentoTotal));
+    var pct = empresaAtual.pctAnuncio;
+    setText('kpi-e-pctsub', pct != null ? ('Anúncio = ' + pct.toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + '% · balcão = ' + (100 - pct).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + '%') : '—');
+    setText('kpi-e-vendas', fmtInt(empresaAtual.vendasTotais));
+    setText('kpi-e-ticket', fmtBRL(empresaAtual.ticketMedioGeral));
+    setText('kpi-e-pct', pct != null ? pct.toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + '%' : '—');
   }
 
   function renderSubtitle() {
-    setText('sub-investimento', fmtBRL(totals.investimento));
-    setText('sub-leads', fmtInt(totals.leads));
-    setText('sub-receita', fmtBRL(totals.receita));
-    setText('sub-roas', fmtRoas(totals.roas));
-    setText('sub-ticket', fmtBRL(totals.ticketMedio));
-    setText('sub-faturamento', fmtBRL(totals.faturamentoTotal));
-    setText('sub-pct-anuncio', totals.pctAnuncio != null ? totals.pctAnuncio.toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + '%' : '—');
+    setText('sub-investimento', fmtBRL(trafegoAtual.investimento));
+    setText('sub-receita', fmtBRL(trafegoAtual.receita));
+    setText('sub-roas', fmtRoas(trafegoAtual.roas));
+    setText('sub-faturamento', fmtBRL(empresaAtual.faturamentoTotal));
+    setText('sub-pct-anuncio', empresaAtual.pctAnuncio != null ? empresaAtual.pctAnuncio.toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + '%' : '—');
   }
 
   function renderForaAnuncioTable() {
@@ -540,9 +596,9 @@
     var svg = d3.select(el).append('svg').attr('role', 'img').attr('aria-label', 'Investimento em anúncios e receita atribuída, por mês');
     var g = svg.append('g');
     var tooltip = makeTooltip(el);
-    var legend = d3.select(el.parentNode).select('.dash-legend');
+    var legend = d3.select(el).select('.dash-legend');
     if (legend.empty()) {
-      legend = d3.select(el.parentNode).append('div').attr('class', 'dash-legend');
+      legend = d3.select(el).append('div').attr('class', 'dash-legend');
       legend.append('div').attr('class', 'dash-legend-item').html('<span class="dash-legend-swatch" style="background:#ff9600"></span>Investimento');
       legend.append('div').attr('class', 'dash-legend-item').html('<span class="dash-legend-swatch" style="background:#903212"></span>Receita');
     }
@@ -622,7 +678,6 @@
 
   function renderAll() {
     var mes = document.getElementById('mes-select').value;
-    renderKpis(mes);
     renderLeadsTable(mes);
     renderCampanhasTable(mes);
   }
@@ -631,6 +686,7 @@
   window.addEventListener('resize', function () { drawChart1(); drawChart2(); });
 
   renderSubtitle();
+  renderTrafegoEmpresa();
   renderProdutosTable();
   renderForaAnuncioTable();
   renderAll();
